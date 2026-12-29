@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 24% 97.5%;
+    --foreground: 232 24% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 24% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 24% 11%;
+    --primary: 245 78% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 22% 94%;
+    --secondary-foreground: 232 24% 18%;
+    --muted: 228 22% 94.5%;
+    --muted-foreground: 228 9% 38%;
+    --accent: 245 90% 96%;
+    --accent-foreground: 245 65% 42%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 18% 90%;
+    --input: 228 16% 84%;
+    --ring: 245 78% 57%;
+    --shadow: 232 40% 18%;
+    --radius: 0.75rem;
+    --avatar-l: 36%;
+
+    /* Priority: low = slate, medium = blue, high = amber, urgent = red */
+    --p-low: 215 19% 36%;
+    --p-medium: 217 91% 44%;
+    --p-high: 30 95% 31%;
+    --p-urgent: 0 72% 44%;
+
+    /* Category tints */
+    --c-billing: 160 70% 27%;
+    --c-bug: 330 65% 42%;
+    --c-feature: 270 55% 46%;
+    --c-account: 190 80% 28%;
+    --c-other: 220 10% 40%;
+  }
+
+  .dark {
+    --background: 235 26% 6%;
+    --foreground: 228 20% 95%;
+    --card: 235 22% 9.5%;
+    --card-foreground: 228 20% 95%;
+    --popover: 235 22% 11%;
+    --popover-foreground: 228 20% 95%;
+    --primary: 245 90% 68%;
+    --primary-foreground: 235 40% 6%;
+    --secondary: 235 16% 14%;
+    --secondary-foreground: 228 20% 90%;
+    --muted: 235 16% 14%;
+    --muted-foreground: 228 12% 68%;
+    --accent: 245 45% 19%;
+    --accent-foreground: 245 95% 86%;
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 235 40% 6%;
+    --border: 235 14% 17%;
+    --input: 235 14% 24%;
+    --ring: 245 90% 72%;
+    --shadow: 0 0% 0%;
+    --avatar-l: 76%;
+
+    --p-low: 215 20% 72%;
+    --p-medium: 213 94% 72%;
+    --p-high: 43 96% 60%;
+    --p-urgent: 0 91% 74%;
+
+    --c-billing: 160 60% 60%;
+    --c-bug: 330 80% 74%;
+    --c-feature: 270 85% 78%;
+    --c-account: 188 75% 62%;
+    --c-other: 220 14% 72%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "cv11", "ss03", "calt";
+    font-size: 15px;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
