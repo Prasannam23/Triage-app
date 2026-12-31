@@ -76,7 +76,22 @@ export function getErrorMessage(err: unknown): string {
   return "Something went wrong. Try again.";
 }
 
+export interface Alert {
+  id: number;
+  ticket_id: number | null;
+  subject: string;
+  ok: boolean;
+  error: string | null;
+  created_at: string;
+}
+
 export const api = {
+  getAlerts(signal?: AbortSignal) {
+    return request<{ configured: boolean; items: Alert[] }>("/alerts", { signal });
+  },
+  testAlert() {
+    return request<{ ok: boolean }>("/alerts/test", { method: "POST" });
+  },
   listTickets(filters: TicketFilters, signal?: AbortSignal): Promise<TicketPage> {
     const qs = new URLSearchParams();
     (Object.entries(filters) as [string, string | number | undefined][]).forEach(([k, v]) => {

@@ -15,6 +15,7 @@ from pydantic import BaseModel, EmailStr, StringConstraints
 
 load_dotenv()
 
+import alerts  # noqa: E402
 import triage_ai  # noqa: E402
 
 DB_PATH = os.getenv("DATABASE_PATH", "triage.db")
@@ -80,7 +81,7 @@ def run_triage(ticket_id: int):
     started = time.monotonic()
     try:
         with db() as c:
-            row = c.execute("SELECT subject, body FROM tickets WHERE id=?", (ticket_id,)).fetchone()
+            row = c.execute("SELECT subject, body, customer_email FROM tickets WHERE id=?", (ticket_id,)).fetchone()
         if row is None:
             return
         result = triage_ai.classify(row["subject"], row["body"])
@@ -90,6 +91,11 @@ def run_triage(ticket_id: int):
                 "triage_seconds=?, updated_at=? WHERE id=?",
                 (result["category"], result["priority"], result["summary"],
                  time.monotonic() - started, now(), ticket_id))
+        try:
+            alerts.notify_if_urgent(ticket_id, {
+                **result, "subject": row["subject"], "customer_email": row["customer_email"]})
+        except Exception:
+            log.exception("Alert failed for ticket %s", ticket_id)
     except Exception:
         log.exception("Triage failed for ticket %s", ticket_id)
         with db() as c:
@@ -100,6 +106,7 @@ def run_triage(ticket_id: int):
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    alerts.init(db, "SERIAL PRIMARY KEY" if DATABASE_URL else "INTEGER PRIMARY KEY AUTOINCREMENT")
     if not os.getenv("ANTHROPIC_API_KEY"):
         log.warning("ANTHROPIC_API_KEY is not set: using keyword rules instead of AI")
     # Finish any tickets left pending by a restart.
@@ -114,6 +121,7 @@ app = FastAPI(title="Triage API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS,
                    allow_methods=["GET", "POST", "PATCH", "DELETE"],
                    allow_headers=["Content-Type"])
+app.include_router(alerts.router)
 
 
 class NewTicket(BaseModel):

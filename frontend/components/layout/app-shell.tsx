@@ -10,6 +10,7 @@ import {
   PlusCircle,
   Plus,
   Settings,
+  Bell,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -39,6 +40,7 @@ const NAV: NavItem[] = [
     match: (p) => p.startsWith("/tickets") && p !== "/tickets/new",
   },
   { href: "/tickets/new", label: "New", icon: PlusCircle, match: (p) => p === "/tickets/new" },
+  { href: "/alerts", label: "Alerts", icon: Bell, match: (p) => p === "/alerts" },
   { href: "/settings", label: "Settings", icon: Settings, match: (p) => p === "/settings" },
 ];
 
@@ -202,7 +204,7 @@ function BottomNav() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/90 pb-safe backdrop-blur-xl lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="mx-auto grid max-w-md grid-cols-5">
         {NAV.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);
           return (
